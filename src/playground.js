@@ -1,4 +1,4 @@
-const { MenuItem, Entree, Dessert, printDescriptions } = require('./restaurant-system');
+const { MenuItem, Entree, Dessert, Beverage, printDescriptions } = require('./restaurant-system');
 const { Payment, CreditCardPayment, PayPalPayment, processPayments } = require('./payment-system');
 
 // ------------------------------------
@@ -12,6 +12,8 @@ const testRestaurant = () => {
     new MenuItem('House Salad', 12),
   ];
   printDescriptions(menu);
+
+  
 };
 
 // Uncomment this line to test the function.
