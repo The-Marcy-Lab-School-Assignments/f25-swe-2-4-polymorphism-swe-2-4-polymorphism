@@ -51,6 +51,8 @@ Explain how this code demonstrates **polymorphism**. Why can we call `getArea()`
 
 ## Response 1
 
+We can ``getArea()`` on each ``Class`` without checking what type of shape it is, since each **class** has its own version of getArea(), which will return a number based on what is in that modified method.
+
 ---
 
 ## Prompt 2
@@ -58,7 +60,7 @@ Explain how this code demonstrates **polymorphism**. Why can we call `getArea()`
 Look at this code:
 
 ```js
-class Media {
+class Media { 
   constructor(title) {
     this.title = title;
   }
@@ -67,22 +69,22 @@ class Media {
   }
 }
 
-class Song {
+class Song extends Media{ // add extends to Song and Podcast
   constructor(title, artist) {
-    this.title = title;
+    super(title); // reuse title with super()
     this.artist = artist;
   }
-  playSong() {
+  play() { // turn both class method into play()
     return `♪ Playing "${this.title}" by ${this.artist}`;
   }
 }
 
 class Podcast {
   constructor(title, host) {
-    this.title = title;
+    super(title);
     this.host = host;
   }
-  playPodcast() {
+  play() {
     return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
   }
 }
@@ -93,15 +95,8 @@ const playlist = [
   new Media("voice-memo.mp3")
 ];
 
-playlist.forEach(item => {
-  if (item instanceof Song) {
-    console.log(item.playSong());
-  } else if (item instanceof Podcast) {
-    console.log(item.playPodcast());
-  } else {
-    console.log(item.play());
-  }
-});
+
+playlist.forEach((item) => console.log(item.play()));;
 ```
 
 This code works, but it has some problems. Answer the following:
@@ -111,3 +106,9 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+
+1. First, I would use **inheritance** and extend to both` Song` and `Podcast`, then I would use `super()` to reuse the **variable** `title`. Lastly, I would change the play method both **Song and Podcast** use to `play()`.
+
+2. After my changes, I would turn the `playlist.forEach()` loop to just run `Item.play()` to print **each Class method**, removing the need to make a big if-statement.
+
+3. If I add a Video class, I would only need to make it with the reusable `Media` class, then add the class to the **playlist array**, and then the **polymorph** code would have already finished the rest of the code.
