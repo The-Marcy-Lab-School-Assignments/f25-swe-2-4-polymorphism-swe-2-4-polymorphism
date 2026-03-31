@@ -52,6 +52,7 @@ Explain how this code demonstrates **polymorphism**. Why can we call `getArea()`
 ## Response 1
 
 ---
+This code demonstrates polymorphism because Circle and Square share the same method name getArea(), but each one implements it in its own way.
 
 ## Prompt 2
 
@@ -111,3 +112,51 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+```js
+class Media {
+  constructor(title) {
+    this.title = title;
+  }
+  play() {
+    return `Playing media: ${this.title}`;
+  }
+}
+
+class Song extends Media {
+  constructor(title, artist) {
+    super(title);
+    this.artist = artist;
+  }
+  play() {
+    return `♪ Playing "${this.title}" by ${this.artist}`;
+  }
+}
+
+class Podcast extends Media {
+  constructor(title, host) {
+    super(title);
+    this.host = host;
+  }
+  play() {
+    return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
+  }
+}
+
+class Video extends Media {
+  constructor(title, creator) {
+    super(title);
+    this.creator = creator;
+  }
+  play() {
+    return `▶️ Playing video "${this.title}" by ${this.creator}`;
+  }
+}
+
+playlist.forEach(item => {
+  console.log(item.play());
+});
+```
+
+1. I would make both classes extend Media, then I would make them override play() instead of using different method names.
+2. Instead of using instanceof to check the type, each object already has its own play() method, so it knows what to do when the method is called.
+3. If i added a video class it would keep growing and this makes the code messy and harder to maintain. 
